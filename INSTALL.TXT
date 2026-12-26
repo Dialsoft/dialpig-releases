@@ -1,0 +1,105 @@
+DIALPIG  Pig for The Major BBS v10                       Install Guide  v2.0.2
+==============================================================================
+By Wally Muharsky and Yannick Tessier (Tessier Technologies, 1992),
+Marc (Dialsoft) and Claude (Anthropic AI).
+
+A quick dice game for everyone on your BBS at once.  Roll two dice as often as
+you dare; a seven takes the points of your turn away.  A caller who is alone
+plays against Mr. Pig, the computer.  No activation code, no trial period.
+
+WHAT YOU NEED
+- The Major BBS v10 (default folder C:\BBSV10).  Nothing else.
+
+OPTION A: INSTALLER (easiest)
+1. Shut the BBS down completely.
+2. Double-click DIALPIG-v2.0.2-Setup.exe.
+   Windows may say "Windows protected your PC" because the file is new
+   and unsigned: click "More info", then "Run anyway".
+3. Check the folder (C:\BBSV10) and click Install.
+4. Start the BBS.
+Setup adds one entry to Windows Settings > Apps, to uninstall it there.
+
+OPTION B: ZIP
+1. Shut the BBS down completely.
+2. Unzip DIALPIG-v2.0.2.zip into C:\BBSV10, keeping folders.
+3. Start the BBS.
+
+ADD IT TO THE MENU TREE (required)
+Add a module page for "DIALPIG Pig".  The BBS only loads the module while a
+menu page uses it.  If it is missing from the offline Menu Tree editor's pick
+list, add the page with Menu Magician while the BBS is running.
+
+CHECK IT LOADED
+Restart the BBS and look in the audit trail for:
+    DIALPIG LOADED               every start, with the winning score
+    DIALPIG OLD DIALPIG.MSG      the DIALPIG.MSG in C:\BBSV10 is not the one
+                                 of this release: install it again.  The
+                                 module stays off rather than risk the BBS.
+
+COMING FROM PIG 1.x (TTIPIG, OR DIALPIG OF 2002)
+- Options and scores of the old versions are not carried over.
+- Setup keeps an old DIALPIG.MSG as DIALPIG\BACKUP\DIALPIG1.MSG.  Zip users:
+  remove the old DIALPIG.MSG before unzipping.
+- TTIPIG files are not touched.  TTIPIG.DLL does not run on v10; you can take
+  its page out of the Menu Tree.
+
+FOR CALLERS
+    JOIN  or J        sign up for the next game
+    ROLL  or R        roll the dice, on your turn
+    STAY  or S        keep the points and end your turn
+    QUIT              leave the game, but not the room
+    SCAN              who has how many points
+    SCORE   HIGH      your own games; the ten best players
+    DICE ON, DICE OFF big dice, or one line for each roll
+    /name message     whisper to one person
+    ENTER             who is here and what is going on
+    HELP  or ?        the rules        X    leave
+Anything else is said to everyone in the room.
+
+FOR THE SYSOP
+In the room, SETUP opens the settings screen: winning score, clocks, how and
+when Mr. Pig plays, the key for players.  Changes work at once, with no
+restart.  Who can open it: holders of the CFGKEY key (SYSOP).
+Every setting is explained in C:\BBSV10\DIALPIG\DIALPIG-Manual.pdf.
+
+FILES
+In C:\BBSV10 (the BBS only looks for modules here):
+    DIALPIG.DLL   the module     DIALPIG.MDF   module definition
+    DIALPIG.MSG   options and texts (the BBS builds DIALPIG.MCV from it)
+In C:\BBSV10\DIALPIG:
+    DIALPIG.TXT   this guide     DIALPIG.RLN   release notes
+    DIALPIG-Manual.pdf           the manual
+    DIALMRG.EXE   keeps your MSG edits when you upgrade
+    DIALUNIN.EXE  uninstaller (installer version only)
+    DIALPIG.SET   settings saved on the settings screen
+    DIALPIG.DAT   players' scores (Btrieve)
+
+UPGRADING
+The installer keeps a copy of the old files in DIALPIG\BACKUP and merges your
+DIALPIG.MSG text and option edits into the new DIALPIG.MSG (from 2.0.2 on).
+Zip users: copy C:\BBSV10\DIALPIG.MSG to C:\BBSV10\DIALPIG\OLD.MSG before
+unzipping, then run in C:\BBSV10:
+    DIALPIG\DIALMRG DIALPIG\OLD.MSG DIALPIG.MSG DIALPIG.MSG
+
+UNINSTALL
+Shut the BBS down and run C:\BBSV10\DIALPIG\DIALUNIN.EXE, then remove the
+module page from the Menu Tree.  It asks whether to keep settings and scores.
+
+TESTING
+Every build runs the test suite first: thousands of games on the rules alone,
+checked against a second bookkeeping, and the real module code on a stand-in
+BBS with 40 callers, hangups, full output buffers and 60,000 random lines.
+
+SOURCES
+    Pig 1.01, source, texts and manual (Tessier Technologies, 1992 to 1995)
+    The Major BBS v10 module SDK and Developer's Guide
+      https://github.com/TheMajorBBS/MBBS-v10-module-SDK
+    GSBL Windows Programmer's Guide
+    Marsaglia, "Xorshift RNGs" (Journal of Statistical Software, 2003)
+
+CREDITS
+    Wally Muharsky, Yannick Tessier   Pig 1.01: the game, its rules and texts
+      (Tessier Technologies)
+    Arash Aglhara                     the Dialsoft edition of 2002
+    Marc (Dialsoft)                   version 2: idea and design
+    Claude (Anthropic AI)             version 2: design, code, builds, tests
