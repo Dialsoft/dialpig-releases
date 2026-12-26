@@ -1,0 +1,14 @@
+{
+  "name": "DIALPIG",
+  "description": "Pig: the dice game for The Major BBS v10",
+  "version": "2.0.2",
+  "tag": "DIALPIG-v2.0.2",
+  "published": "2026-12-26",
+  "setup": "https://github.com/Dialsoft/dialpig-releases/releases/download/DIALPIG-v2.0.2/DIALPIG-v2.0.2-Setup.exe",
+  "setup_size": 566338,
+  "zip": "https://github.com/Dialsoft/dialpig-releases/releases/download/DIALPIG-v2.0.2/DIALPIG-v2.0.2.zip",
+  "zip_size": 297773,
+  "release": "https://github.com/Dialsoft/dialpig-releases/releases/tag/DIALPIG-v2.0.2",
+  "notes": "https://raw.githubusercontent.com/Dialsoft/dialpig-releases/main/RELEASE_NOTES.md",
+  "install": "https://raw.githubusercontent.com/Dialsoft/dialpig-releases/main/INSTALL.TXT"
+}
